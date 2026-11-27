@@ -1,0 +1,81 @@
+#Questions pt 1 and 2 code
+from random import random
+
+# Toss a coin that's been weighted with probability p for heads
+def tossCoin(p):
+    # Generate a random number; if it's less than p, return heads
+    r = random()
+    if r < p:
+        return 'H'
+    else:
+        return 'T'
+
+# Toss coins until we get heads, and report the number of tries
+# This is one trial of the experiment that you'll want to carry out
+def tossCount(p):
+    count = 0
+    
+    # Toss a coin until we get heads
+    while True: 
+        count += 1
+        toss = tossCoin(p)
+
+        # If heads, stop and return the count. Otherwise, loop.
+        # The == operator is a comparison: it just checks if the 
+        # toss was actually 'H' or not.
+        if toss == 'H':
+            return count
+
+# This method tells you if a number is even or odd
+def isEven(n):
+    # The % operator divides by 2 and takes the remainder. Even numbers
+    # have a remainder of 0, odd number don't. This could also be coded
+    # in one line as `return not (n % 2)`.
+    
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+    
+    
+def fact(n):
+    if n == 0:
+        return 1
+    else:
+        return n*fact(n - 1) 
+    
+def choose(n, k):
+    return fact(n) // (fact(k) * fact(n - k))
+
+def pmf(k, N, p):
+    return choose(N, k) * (p**k) * (1 - p)**(N - k)  
+
+    
+print("Prob of 50 H:",pmf(50, 100, 0.5),"OR")
+print(f"Prob of 50 H: {pmf(50, 100, 0.5) *100:.2f}%")
+
+print("")
+
+for i in range(45,56):
+    print("Prob of",i,"H:",pmf(i, 100, 0.5))
+    
+print("")
+
+print("Prob of 45 to 55 is the area under the curve or sum of all the prob.")
+Summs = 0
+for i in range(45,56):
+    Summs += pmf(i, 100, 0.5)
+print(f"Prob of at least 45 and at most 55 is: {Summs}")
+
+print("")
+print("Where: True = Even, False = Odd")
+for i in range(45,56):
+    s = tossCount(pmf(i,100,0.5))
+    print("Toss Count of",i,"H:",s,",",isEven(s))
+
+print("")
+print("Changing p to see if it does anything")
+print("Where: True = Even, False = Odd")
+for i in range(45,56):
+    s = tossCount(pmf(i,100,0.5))
+    print("Toss Count of",i,"H:",s,",",isEven(s))

@@ -1,0 +1,75 @@
+.data
+prompt: .asciiz "Please enter a number\n"
+result_msg: .asciiz "Result: "
+
+.text
+
+main: 
+    addi $sp, $sp, -4       # move stack pointer for storing variables
+
+    la $a0, prompt          # load address of prompt
+    addi $v0, $zero, 4      # syscall code for print_str
+    syscall
+
+    addi $v0, $zero, 5      # syscall code for read_int
+    syscall
+
+    add $a0, $zero, $v0     # move user input to $a0
+    jal recursion           # call recursion function
+
+    # Print the result
+    addi $v0, $zero, 4      # syscall code for print_str
+    la $a0, result_msg
+    syscall
+
+    move $a0, $v0           # move result to $a0
+    addi $v0, $zero, 1      # syscall code for print_int
+    syscall
+
+    j end                   # jump to end
+
+recursion:
+    addi $sp, $sp, -8       # push stack frame for local storage
+
+    sw $ra, 0($sp)          # save return address
+    sw $a0, 4($sp)          # save m
+
+    beq $a0, $zero, m_is_negative_one  # if m == -1, return 3
+    bge $a0, $zero, m_is_not_less_than_negative_two  # if m >= -1, check further
+
+    # recursive case: return recursion(m - 3) + m + recursion(m - 2)
+    addi $a0, $a0, -3       # m - 3
+    jal recursion           # recursive call
+    lw $t0, 4($sp)          # load saved m
+    add $v0, $v0, $t0       # add the result of recursion(m - 3)
+    
+    lw $a0, 4($sp)          # reload saved m
+    addi $a0, $a0, 1        # m + 1
+    jal recursion           # recursive call
+    lw $t1, 4($sp)          # load saved m
+    add $v0, $v0, $t1       # add the result of recursion(m - 2)
+
+    j end_recur             # jump to end of recursion
+
+m_is_negative_one:
+    li $v0, 3               # return 3
+    j end_recur             # jump to end of recursion
+
+m_is_not_less_than_negative_two:
+    ble $a0, $zero, m_is_negative_two  # if m <= -2, return 2
+
+    li $v0, 1               # return 1
+    j end_recur             # jump to end of recursion
+
+m_is_negative_two:
+    li $v0, 2               # return 2
+
+end_recur:
+    lw $ra, 0($sp)          # restore return address
+    addi $sp, $sp, 8        # pop stack frame
+    jr $ra                  # jump back to the caller
+
+end: 
+    addi $sp, $sp, 4        # move stack back
+    li $v0, 10              # syscall code for exit
+    syscall

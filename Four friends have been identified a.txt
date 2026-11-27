@@ -1,0 +1,27 @@
+Four friends have been identified as suspects for unauthorized access into a computer system. They have made statements to the investigating authorities. Alice said “Carlos did it.” John said, “I did not do it.” Carlos said “Diana did it.” Diana said “Carlos lied when he said that I did it.” 
+a)	If the authorities also know that exactly one of the four suspects is telling the truth, who did it? Explain your reasoning.
+Diana is telling the truth. John is the suspect, or he might have been lying. If you notice that Carlos’s statement claims that Diana is the one, who did it but Diana’s statement contradicts his claims. This means that one of them is telling the truth and that Alice and Johns’ statements are false. Based on these claims we know that John’s statement is false. Using both truth tables and the observable deduction details.
+Jim = John
+Sam = Carlos
+Lindy = Alice
+O’Cantler = Diana
+
+Some noticeable details:
+Case 1, Carlos is the hacker: Carlos is lying. Alice, Diana, and John are telling the truth.
+Case 2, Diana is the hacker: Diana and Alice are lying. Carlos and John and are telling the truth.
+Case 3, Alice is the hacker: Alice and Carlos are lying. Diana and John are telling the truth.
+Case 4, John is the hacker: John, Alice and Carlos are lying. Diana is telling the truth.
+Translating this to a Truth table:
+If “Name of person” is the thief, then… “Name of person” is a liar.
+F=liar, T=truth
+Carlos	Diana	Alice	John
+F	T	T	T
+T	F	F	T
+F	T	F	T
+F	T	F	F
+
+This shows that if Carlos is F, then Diana is T. This concludes that Alice and John are F. This means that John’s statement is also false.
+Both Diana and John’s statements are paradoxical if they’re both lying because of Carlos’s statement. This means that either Diana or John is telling the truth and that one of them is a liar.
+
+b) If the authorities also know that exactly one is lying, who did it? Explain your reasoning.
+John is the liar and is the hacker. The easiest way to notice that John is the liar and hacker is that all of their statements impact other people around them, but John’s statement only impacted himself. Most liars when asked if they are lying would immediately go defensive and say no or a double negation like yes but in a question tone. Using that other scenario and the Truth tables can showcase that John is the liar.
